@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing PII, role, status, and saved favorites.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "User full name." },
+        "email": { "type": "string", "description": "User email address (PII)." },
+        "phone": { "type": "string", "description": "User phone number (PII)." },
+        "city": { "type": "string", "description": "User city for local search." },
+        "address": { "type": "string", "description": "User default service address (PII)." },
+        "latitude": { "type": "number", "description": "Optional GPS latitude." },
+        "longitude": { "type": "number", "description": "Optional GPS longitude." },
+        "role": { "type": "string", "enum": ["customer", "provider", "admin"], "description": "Active role." },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"], "description": "Moderation status." },
+        "favoriteProviderIds": { "type": "array", "description": "Saved favorite provider document IDs (max 50)." },
+        "darkMode": { "type": "boolean", "description": "User UI theme preference." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "role", "accountStatus", "favoriteProviderIds", "darkMode", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Marketplace service category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "basePrice": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "iconKey", "basePrice", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "ServiceProvider": {
+      "title": "ServiceProvider",
+      "description": "Public business profile for a local service professional.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "bio": { "type": "string" },
+        "city": { "type": "string" },
+        "serviceArea": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "baseRate": { "type": "integer" },
+        "experienceYears": { "type": "integer" },
+        "workingHours": { "type": "string" },
+        "available": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "completedJobs": { "type": "integer" },
+        "photoKey": { "type": "string" },
+        "verificationDocName": { "type": "string" },
+        "verificationSubmitted": { "type": "boolean" },
+        "services": { "type": "array", "description": "Bounded list of service offerings (max 20)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "businessName", "ownerName", "categoryId", "categoryName", "city", "baseRate", "experienceYears", "workingHours", "available", "approvalStatus", "ratingAvg", "reviewCount", "completedJobs", "verificationSubmitted", "services", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service appointment between customer and provider with payment and commission tracking.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "serviceAddress": { "type": "string" },
+        "providerId": { "type": "string" },
+        "providerOwnerUid": { "type": "string" },
+        "providerName": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "scheduledDate": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "in_progress", "completed", "cancelled", "rejected"] },
+        "serviceAmount": { "type": "integer" },
+        "commissionRate": { "type": "number" },
+        "platformCommission": { "type": "integer" },
+        "providerPayout": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "upi", "online"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid", "refund_requested", "refunded"] },
+        "paymentReference": { "type": "string" },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerUid", "customerName", "serviceAddress", "providerId", "providerOwnerUid", "providerName", "categoryName", "serviceName", "scheduledDate", "scheduledTime", "status", "serviceAmount", "commissionRate", "platformCommission", "providerPayout", "paymentMethod", "paymentStatus", "reviewed", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Booking-scoped real-time message between customer and provider.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["customer", "provider", "admin"] },
+        "customerUid": { "type": "string" },
+        "providerOwnerUid": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "senderRole", "customerUid", "providerOwnerUid", "text", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a completed booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "providerId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "providerId", "providerName", "customerUid", "customerName", "rating", "comment", "visible", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped notification alert.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["booking", "payment", "review", "system", "support"] },
+        "relatedId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "title", "body", "type", "read", "createdAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Customer support ticket or service dispute.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string" },
+        "userName": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["service_quality", "payment_refund", "provider_behavior", "app_issue", "other"] },
+        "status": { "type": "string", "enum": ["open", "in_review", "resolved", "closed"] },
+        "adminResponse": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userUid", "userName", "subject", "description", "category", "status", "adminResponse", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Singleton platform commission and support configuration.",
+      "type": "object",
+      "properties": {
+        "commissionPercent": { "type": "number" },
+        "supportPhone": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "upiMerchantId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionPercent", "supportPhone", "supportEmail", "upiMerchantId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents isolated per authenticated UID or Admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup documents."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Marketplace service categories."
+    },
+    "/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ServiceProvider" },
+      "description": "Service provider profiles and offerings."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer-to-provider bookings, payments, and commissions."
+    },
+    "/bookings/{bookingId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time chat messages scoped to a booking."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews for completed service bookings."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User-scoped notifications subcollection."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Customer support tickets and complaints."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform configuration singleton (document ID: config)."
+    }
+  }
+}

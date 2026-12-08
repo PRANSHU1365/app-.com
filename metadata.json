@@ -1,0 +1,6 @@
+{
+  "name": "LocalPro",
+  "description": "Local services marketplace connecting customers with nearby verified professionals for booking, tracking, payments, and reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

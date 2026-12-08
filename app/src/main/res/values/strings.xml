@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">LocalPro</string>
+    <string name="app_tagline">All Local Services in One Place</string>
+    <string name="welcome_subtitle">Book background-checked electricians, plumbers, AC technicians, cleaners, and 12+ home pros near you.</string>
+    <string name="action_get_started">Get Started</string>
+    <string name="action_sign_in_google">Continue with Google</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_provider">Provider</string>
+    <string name="nav_admin">Admin</string>
+    <string name="search_hint">Search electricians, AC repair, plumbers...</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_support">Customer support</string>
+    <string name="cd_favorite">Toggle favorite provider</string>
+    <string name="cd_location">Detect current GPS location</string>
+    <string name="cd_welcome_hero">LocalPro certified service professionals illustration</string>
+    <string name="cd_home_banner">Modern smart home service showcase</string>
+    <string name="cd_provider_photo">Service provider profile photo</string>
+</resources>
